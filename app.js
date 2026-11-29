@@ -730,3 +730,79 @@
     setTimeout(function () { ticket.hidden = true; }, msLeft);
   }
 })();
+
+/* ============================================================
+   8. ROTATING FEATURED GITHUB REPO CARD (relevant repos only)
+   ============================================================ */
+(function () {
+  'use strict';
+  var card = document.getElementById('gh-repo-card');
+  if (!card) return;
+  var nameEl = document.getElementById('gh-repo-name');
+  var descEl = document.getElementById('gh-repo-desc');
+  var metaEl = document.getElementById('gh-repo-meta');
+
+  var USER = 'mddanish';
+  var RELEVANT = /security|ai\b|a\.i|llm|agent|mcp|red[\s-]?team|pentest|offensive|wazuh|\bbas\b|exploit|malware|evasion|\bc2\b|adversar|hack|cyber|soc|detection/i;
+
+  // Safe fallback (shown if the GitHub API is unreachable)
+  var repos = [{
+    name: 'Aphasia-Agentry',
+    desc: 'Evidence-based breach & attack simulation for AI agents and MCP servers.',
+    url: 'https://github.com/mddanish/Aphasia-Agentry',
+    meta: 'Python · AI agent BAS'
+  }];
+
+  var idx = 0, timer = null;
+
+  function paint() {
+    var r = repos[idx % repos.length];
+    card.classList.add('gh-fading');
+    setTimeout(function () {
+      nameEl.textContent = r.name;
+      descEl.textContent = r.desc || '';
+      metaEl.textContent = r.meta || ('github.com/' + USER);
+      card.setAttribute('href', r.url);
+      card.classList.remove('gh-fading');
+    }, 300);
+  }
+  function start() {
+    paint();
+    if (repos.length > 1 && !timer) {
+      timer = setInterval(function () { idx++; paint(); }, 5000);
+    }
+  }
+
+  fetch('https://api.github.com/users/' + USER + '/repos?per_page=100&sort=updated', {
+    headers: { 'Accept': 'application/vnd.github+json' }
+  })
+    .then(function (res) { return res.ok ? res.json() : Promise.reject(res.status); })
+    .then(function (list) {
+      if (!Array.isArray(list)) return;
+      var relevant = list.filter(function (r) {
+        if (r.fork || r.archived || r.private) return false;
+        if (r.name === USER + '.github.io') return false;
+        if (!r.description) return false;
+        var hay = (r.name + ' ' + r.description + ' ' + (r.topics || []).join(' '));
+        return RELEVANT.test(hay);
+      });
+      var pool = relevant.length ? relevant
+        : list.filter(function (r) { return !r.fork && !r.archived && !r.private && r.description && r.name !== USER + '.github.io'; });
+      if (!pool.length) return;
+      pool.sort(function (a, b) {
+        return (b.stargazers_count - a.stargazers_count) || (new Date(b.pushed_at) - new Date(a.pushed_at));
+      });
+      repos = pool.slice(0, 8).map(function (r) {
+        var bits = [];
+        if (typeof r.stargazers_count === 'number') bits.push('★ ' + r.stargazers_count);
+        if (r.language) bits.push(r.language);
+        return { name: r.name, desc: r.description, url: r.html_url, meta: bits.join(' · ') || ('github.com/' + USER) };
+      });
+      idx = 0;
+      if (timer) { clearInterval(timer); timer = null; }
+      start();
+    })
+    .catch(function () { /* keep fallback */ });
+
+  start();
+})();
