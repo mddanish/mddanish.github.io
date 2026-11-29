@@ -354,6 +354,37 @@
   </div>
 </div>
 <div class="term-output">> SUCCESS: ALL SOURCE COMPILING LAYERS STABLE.</div>
+    `,
+    ai: `
+<div class="term-output">> LOADING AI & AI-SECURITY CAPABILITY MODULE...</div>
+<div class="term-output">---------------------------------------------------------</div>
+<div class="term-grid">
+  <div class="term-item">
+    <span class="term-item-title">AI / LLM & Agent Red Teaming</span>
+    <span class="term-item-desc">Adversarial testing of tool-calling agents and MCP servers: prompt injection, tool & memory poisoning, data exfiltration, denial of wallet.</span>
+  </div>
+  <div class="term-item">
+    <span class="term-item-title">Agentic Offensive Operators</span>
+    <span class="term-item-desc">Building autonomous local-AI operators (OpenCode, HermesAgent, Aegis-X) that plan and execute attack chains with human-in-the-loop gating.</span>
+  </div>
+  <div class="term-item">
+    <span class="term-item-title">AI Threat Modeling & Frameworks</span>
+    <span class="term-item-desc">Mapping findings to the OWASP LLM Top 10 and MITRE ATLAS; threat modeling agentic and RAG architectures.</span>
+  </div>
+  <div class="term-item">
+    <span class="term-item-title">Evidence-Based BAS for AI</span>
+    <span class="term-item-desc">Canary-proven attack simulation against AI agents (no LLM judge) — Aphasia Agentry: prove impact, then score the SOC.</span>
+  </div>
+  <div class="term-item">
+    <span class="term-item-title">Detection Engineering for AI Attacks</span>
+    <span class="term-item-desc">Wazuh / SIEM rules and LLM-gateway telemetry to catch agent compromise, prompt leaks, and rogue tool calls.</span>
+  </div>
+  <div class="term-item">
+    <span class="term-item-title">Sovereign / Local AI Labs</span>
+    <span class="term-item-desc">Self-hosted LLMs (Ollama, llama.cpp) and security MCP tooling (HexStrike AI, kali-mcp) for OpSec-safe, offline operations.</span>
+  </div>
+</div>
+<div class="term-output">> SUCCESS: 6 AI & AI-SECURITY DOMAINS VALIDATED.</div>
     `
   };
 
