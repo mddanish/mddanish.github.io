@@ -1364,7 +1364,8 @@ textarea.form-input {
    LIVE HACK THE BOX PROFILE WIDGET
    ============================================================ */
 .htb-widget {
-  display: block;
+  display: flex;
+  flex-direction: column;
   padding: 1.25rem 1.5rem;
   text-decoration: none;
   transition: border-color var(--transition-base, .25s), transform var(--transition-base, .25s);
@@ -1390,7 +1391,7 @@ textarea.form-input {
   font-family: var(--font-tech); font-size: 0.6rem; letter-spacing: 0.06em;
   text-transform: uppercase; color: var(--steel-muted);
 }
-.htb-badge { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; border-radius: var(--radius-md); }
+.htb-badge { display: block; width: auto; max-width: 100%; height: auto; margin: auto; border-radius: var(--radius-md); }
 .htb-fallback-msg { display: none; font-size: 12px; color: var(--steel-muted); padding: 0.5rem 0; }
 .htb-widget.htb-fallback .htb-badge { display: none; }
 .htb-widget.htb-fallback .htb-fallback-msg { display: block; }
@@ -1436,7 +1437,7 @@ textarea.form-input {
    ============================================================ */
 .about-card-grid {
   display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem;
-  align-items: start;
+  align-items: stretch;
 }
 .about-card-grid > .glass-card { margin: 0; }
 @media (max-width: 560px) { .about-card-grid { grid-template-columns: 1fr; } }
