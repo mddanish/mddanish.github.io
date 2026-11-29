@@ -684,3 +684,49 @@
   }
 
 })();
+
+/* ============================================================
+   7. UPCOMING-TALK TICKET (time-gated, auto-hides after end)
+   ============================================================ */
+(function () {
+  'use strict';
+  // Add future talks here. `end` is the moment the ticket disappears (ISO 8601 with offset).
+  var TALKS = [
+    {
+      title: 'Did Your SOC See the Agent Go Rogue?',
+      event: 'BSides Kolkata 2026',
+      when: '4–5 Dec 2026 · Univ. of Calcutta',
+      end: '2026-12-05T23:59:59+05:30',
+      url: 'blog.html?post=aphasia-agentry-v0-2-0-soc-see-agent-go-rogue'
+    }
+  ];
+
+  var ticket = document.getElementById('talk-ticket');
+  if (!ticket) return; // only present on pages that include the markup
+
+  var now = Date.now();
+  // nearest talk still in the future, soonest end first
+  var upcoming = TALKS
+    .filter(function (t) { return new Date(t.end).getTime() > now; })
+    .sort(function (a, b) { return new Date(a.end) - new Date(b.end); })[0];
+  if (!upcoming) return;
+
+  var dismissKey = 'talkTicketDismissed:' + upcoming.end;
+  try { if (localStorage.getItem(dismissKey) === '1') return; } catch (e) {}
+
+  document.getElementById('talk-ticket-title').textContent = upcoming.title;
+  document.getElementById('talk-ticket-meta').textContent = upcoming.event + ' · ' + upcoming.when;
+  document.getElementById('talk-ticket-link').setAttribute('href', upcoming.url);
+  ticket.hidden = false;
+
+  document.getElementById('talk-ticket-close').addEventListener('click', function () {
+    ticket.hidden = true;
+    try { localStorage.setItem(dismissKey, '1'); } catch (e) {}
+  });
+
+  // If the end passes while the page stays open, hide it then (cap setTimeout at ~24d).
+  var msLeft = new Date(upcoming.end).getTime() - Date.now();
+  if (msLeft > 0 && msLeft < 2147483647) {
+    setTimeout(function () { ticket.hidden = true; }, msLeft);
+  }
+})();

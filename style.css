@@ -1359,3 +1359,74 @@ textarea.form-input {
   font-size: 0.65rem;
   border-radius: 4px;
 }
+
+/* ============================================================
+   LIVE HACK THE BOX PROFILE WIDGET
+   ============================================================ */
+.htb-widget {
+  display: block;
+  padding: 1.25rem 1.5rem;
+  text-decoration: none;
+  transition: border-color var(--transition-base, .25s), transform var(--transition-base, .25s);
+}
+.htb-widget:hover { border-color: var(--glass-border-red); transform: translateY(-2px); }
+.htb-widget-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap;
+}
+.htb-live {
+  font-family: var(--font-tech); font-size: 0.6rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: #9fef00;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+}
+.htb-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #9fef00; box-shadow: 0 0 8px #9fef00;
+  animation: htb-pulse 1.6s ease-in-out infinite;
+}
+@keyframes htb-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .htb-dot { animation: none; } }
+.htb-link {
+  font-family: var(--font-tech); font-size: 0.6rem; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--steel-muted);
+}
+.htb-badge { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
+.htb-fallback-msg { display: none; font-size: 12px; color: var(--steel-muted); padding: 0.5rem 0; }
+.htb-widget.htb-fallback .htb-badge { display: none; }
+.htb-widget.htb-fallback .htb-fallback-msg { display: block; }
+
+/* ============================================================
+   TIME-GATED UPCOMING-TALK TICKET (floating)
+   ============================================================ */
+.talk-ticket {
+  position: fixed; right: 20px; bottom: 20px; z-index: 900;
+  max-width: 340px; background: var(--surface, #101010);
+  border: 1px solid var(--glass-border-red); border-left: 3px solid var(--core-red);
+  border-radius: var(--radius-lg); padding: 1rem 2.25rem 1rem 1.1rem;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.55);
+  animation: talk-ticket-in .4s ease-out;
+}
+@keyframes talk-ticket-in { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .talk-ticket { animation: none; } }
+.talk-ticket[hidden] { display: none; }
+.talk-ticket-link { display: block; text-decoration: none; }
+.talk-ticket-badge {
+  font-family: var(--font-tech); font-size: 0.58rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--core-red);
+  display: inline-flex; align-items: center; gap: 0.45rem; margin-bottom: 0.5rem;
+}
+.talk-ticket-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--core-red);
+  box-shadow: 0 0 8px var(--core-red); animation: htb-pulse 1.6s ease-in-out infinite;
+}
+.talk-ticket-title {
+  display: block; color: var(--white); font-weight: 600; font-size: 0.95rem;
+  line-height: 1.35; margin-bottom: 0.35rem;
+}
+.talk-ticket-meta { display: block; font-family: var(--font-tech); font-size: 0.62rem; color: var(--steel-muted); letter-spacing: 0.04em; }
+.talk-ticket-close {
+  position: absolute; top: 8px; right: 10px; background: transparent; border: 0;
+  color: var(--steel-muted); font-size: 1.25rem; line-height: 1; cursor: pointer; padding: 2px 4px;
+}
+.talk-ticket-close:hover { color: var(--white); }
+@media (max-width: 480px) { .talk-ticket { right: 12px; left: 12px; bottom: 12px; max-width: none; } }

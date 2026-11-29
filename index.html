@@ -250,6 +250,16 @@
             <div style="font-size:11px;color:var(--steel-muted);text-transform:uppercase;letter-spacing:0.04em;">Security Engineers Led</div>
           </div>
         </div>
+
+        <!-- Live Hack The Box profile widget -->
+        <a href="https://app.hackthebox.com/users/2856052" target="_blank" rel="noopener" class="glass-card htb-widget" style="margin-top:1.5rem;">
+          <div class="htb-widget-head">
+            <span class="htb-live"><span class="htb-dot"></span> LIVE · HACK THE BOX</span>
+            <span class="htb-link">View profile ↗</span>
+          </div>
+          <img class="htb-badge" src="https://www.hackthebox.com/badge/image/2856052" alt="Mohammed Danish Amber — live Hack The Box profile badge (rank, points, ownership)" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.htb-widget').classList.add('htb-fallback')">
+          <div class="htb-fallback-msg">Live badge unavailable — open the full Hack The Box profile ↗</div>
+        </a>
       </div>
     </div>
   </div>
@@ -689,6 +699,16 @@
 </footer>
 
 <!-- Interactive Scripts -->
+<!-- Time-gated upcoming-talk ticket (auto-hides after the event's end) -->
+<div id="talk-ticket" class="talk-ticket" hidden>
+  <button class="talk-ticket-close" id="talk-ticket-close" aria-label="Dismiss">&times;</button>
+  <a class="talk-ticket-link" id="talk-ticket-link" href="#">
+    <span class="talk-ticket-badge"><span class="talk-ticket-dot"></span> UPCOMING TALK</span>
+    <span class="talk-ticket-title" id="talk-ticket-title"></span>
+    <span class="talk-ticket-meta" id="talk-ticket-meta"></span>
+  </a>
+</div>
+
 <script src="blogs-data.js"></script>
 <script src="app.js"></script>
 </body>
