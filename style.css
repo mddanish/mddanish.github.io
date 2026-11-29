@@ -1390,7 +1390,7 @@ textarea.form-input {
   font-family: var(--font-tech); font-size: 0.6rem; letter-spacing: 0.06em;
   text-transform: uppercase; color: var(--steel-muted);
 }
-.htb-badge { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
+.htb-badge { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; border-radius: var(--radius-md); }
 .htb-fallback-msg { display: none; font-size: 12px; color: var(--steel-muted); padding: 0.5rem 0; }
 .htb-widget.htb-fallback .htb-badge { display: none; }
 .htb-widget.htb-fallback .htb-fallback-msg { display: block; }
