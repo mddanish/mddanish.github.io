@@ -565,6 +565,16 @@
 </div>
 
 <script src="blogs-data.js"></script>
+<!-- Time-gated upcoming-talk ticket (auto-hides after the event's end) -->
+<div id="talk-ticket" class="talk-ticket" hidden>
+  <button class="talk-ticket-close" id="talk-ticket-close" aria-label="Dismiss">&times;</button>
+  <a class="talk-ticket-link" id="talk-ticket-link" href="#">
+    <span class="talk-ticket-badge"><span class="talk-ticket-dot"></span> UPCOMING TALK</span>
+    <span class="talk-ticket-title" id="talk-ticket-title"></span>
+    <span class="talk-ticket-meta" id="talk-ticket-meta"></span>
+  </a>
+</div>
+
 <script src="app.js"></script>
 
 <!-- ============================================================
