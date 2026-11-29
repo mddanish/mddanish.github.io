@@ -231,7 +231,7 @@
     const vulnEl = document.getElementById('dash-vulns');
     if (vulnEl) {
       let vVal = 0;
-      const vTarget = 14; // years of experience represented as critical attack pathways neutralized
+      const vTarget = 16; // years of experience represented as critical attack pathways neutralized
       const vt = setInterval(() => {
         vVal++;
         vulnEl.textContent = vVal;
